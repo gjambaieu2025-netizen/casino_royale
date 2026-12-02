@@ -1,1 +1,13 @@
-# casino_royale
+# Casino Royale — expanded C implementation
+Virtual chips only. POSIX TCP, macOS/Linux. Build with `make`; start `./casino_server 8080 300`; connect with `./casino_client 127.0.0.1 8080` in 2–4 terminals. JOIN name, then START. For LAN use host IP. Optional `make pretty` requires ncurses headers.
+
+GAME 1 selects poker. POKER 20 starts a hand with big blind 20, small blind 10. All eligible humans selecting poker are seated; remaining seats are CPUs with 1000 chips per hand. CHECK, CALL, FOLD, RAISE 60 (total street commitment, not increment), ALLIN. Follow ACTION prompts. CPUs use heuristic strength and random aggression. Timeout checks if free, otherwise folds.
+GAME 2: BET 50, HIT, STAND. GAME 3: ROULETTE 50 red (black, odd, even, 0–36). GAME 4: SPIN 50.
+Round max 300 seconds; bankruptcy ends round; simultaneous bankruptcies use dice, lowest eliminated, others receive half poorest solvent survivor (minimum one). All bankrupt: highest wins. Unfinished wagers refunded at round boundary. Equal lowest balances at timeout use dice. Disconnect forfeits. Bots are not tournament participants.
+
+Limitations: basic blackjack (no split/double/insurance), heuristic bots reset each hand, text UI; optional ncurses client not compiled here. Poker uses a simplified reopening rule for successive short all-ins; not certified for every casino rule. Physical LAN not tested. No real-money use.
+
+Updated client: `make` builds a fixed-screen ANSI terminal client without ncurses. Cards, board, dealer, seats, action and input occupy fixed rows. Server status refreshes every 30 seconds and on game events; countdown interpolates locally. Resize to at least 45 columns by 19 rows. STATUS requests a fresh leaderboard. Ctrl-C exits (disconnect forfeits). `python3 test.py` runs a local TCP smoke test. This is not exhaustive validation of poker or terminal behavior.
+
+## Numbered-menu edition (recommended)
+Run `make`, then `./casino_client` from this folder. Choose 1 to host (starts a local server on port 8080), or 2 to join. For local testing open another terminal in this folder, run `./casino_client`, choose 2 and press Enter for localhost. Enter a one-word player name in each client. Start with option 1 after at least two players join. Choose games and actions by entering the displayed number followed by Enter. Ctrl-C exits; closing the hosting client also stops its server. For short test rounds use the original manual server command and connect with `./casino_client 127.0.0.1 8080`. The server and game rules are unchanged. Use a terminal at least 45 columns by 22 rows (80 columns recommended). The old text commands in this README describe the server protocol, not the new interactive client.
